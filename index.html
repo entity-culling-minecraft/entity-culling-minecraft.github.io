@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Entity Culling Minecraft Mod Download | Multithreaded Rendering Optimization</title>
+
+<meta name="description" content="Download Entity Culling for Minecraft. Open-source mod using async path-tracing to skip rendering hidden entities and block entities. Boosts FPS with Fabric, Forge, and NeoForge.">
+
+<meta name="keywords" content="Entity Culling, Entity Culling Minecraft, Entity Culling Mod, Minecraft Entity Culling, Rendering Optimization Mod, Async Path Tracing, Minecraft FPS Mod">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Entity Culling Minecraft Mod">
+<meta name="theme-color" content="#1a0a0a">
+<meta name="google-site-verification" content="vvsUB1d8eTWeiZpattI-kX8cWSgs_U5B8dqjaX50AxM" />
+
+<link rel="canonical" href="https://entity-culling-minecraft.github.io/">
+
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entity Culling Minecraft Mod Download">
+<meta property="og:description" content="Multithreaded path-tracing to skip hidden entity rendering. Fabric, Forge, and NeoForge support.">
+<meta property="og:url" content="https://entity-culling-minecraft.github.io/">
+<meta property="og:image" content="https://entity-culling-minecraft.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Entity Culling Minecraft Mod Download">
+<meta name="twitter:description" content="Async path-tracing mod that skips rendering entities hidden behind walls.">
+<meta name="twitter:image" content="https://entity-culling-minecraft.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Entity Culling",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "description":"Entity Culling is a client-side Minecraft optimization mod that uses async path-tracing to skip rendering entities and block entities that are not visible.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://entity-culling-minecraft.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#1a0a0a;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#ef444435,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#f9731635,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(26,10,10,.8);
+  border-bottom:1px solid rgba(239,68,68,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#f87171,#fb923c);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#fecaca;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#dc2626,#ea580c);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(220,38,38,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#f87171,#fb923c);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#dc2626,#ea580c);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(220,38,38,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(239,68,68,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#ef4444;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#f87171,#fb923c);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(239,68,68,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#f97316;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#fca5a5;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(239,68,68,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(239,68,68,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#fca5a5;
+}
+
+.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(239,68,68,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fca5a5;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(239,68,68,.15);
+  text-align:center;
+  color:#64748b;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#dc2626,#ea580c);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(220,38,38,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+Entity Culling
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/aoEGFk" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">Entity Culling</span><br>
+For Minecraft
+</h1>
+
+<p>
+Entity Culling is a free and open-source client-side optimization mod for Minecraft that uses asynchronous path-tracing to determine which entities and block entities are actually visible to the player. Instead of rendering everything within loaded chunks, it skips anything hidden behind walls, ceilings, or terrain, reducing GPU load and improving frame rates without affecting gameplay mechanics or mob behavior.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/aoEGFk" class="btn primary">
+Download Entity Culling
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Async</h3>
+<p>Multithreaded Path-Tracing</p>
+</div>
+
+<div class="stat-card">
+<h3>Client-Side</h3>
+<p>No Server Installation</p>
+</div>
+
+<div class="stat-card">
+<h3>Fabric</h3>
+<p>Forge & NeoForge Support</p>
+</div>
+
+<div class="stat-card">
+<h3>Free</h3>
+<p>Open Source & No Cost</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+Entity Culling Features
+</h2>
+
+<p class="section-sub">
+Entity Culling goes beyond basic chunk-based visibility checks. It calculates actual line-of-sight visibility in real time using spare CPU threads, eliminating draw calls for entities you cannot see.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Multithreaded Path-Tracing</h3>
+
+<p>
+The mod uses spare CPU threads to rapidly calculate visibility without blocking the main game thread. Visibility data updates in real time as you move through the world.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Smart Occlusion Culling</h3>
+
+<p>
+Skips rendering of block entities and mobs hidden behind terrain, walls, or ceilings. It works like Minecraft's back-face culling but smarter, reducing GPU load without sacrificing visual fidelity.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Entity Tick Optimization</h3>
+
+<p>
+Reduces client impact from entities that are not visible. Only essential updates are processed, and the behavior is fully configurable with whitelists for modded entities.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Sodium Compatibility</h3>
+
+<p>
+Works alongside Sodium's own entity culling. While Sodium performs basic visibility checks based on loaded chunks, Entity Culling analyzes actual line-of-sight visibility, skipping entities that are within visible chunks but not actually visible.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Config Screen In-Game</h3>
+
+<p>
+A built-in config screen lets you modify tick culling whitelists, entity whitelists, and block-entity whitelists without editing files. Added in version 1.8.0.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Broad Mod Loader Support</h3>
+
+<p>
+Supports Fabric, Forge, NeoForge, and Quilt across a wide range of Minecraft versions. From legacy 1.7.10 up to modern 26.x releases, the mod is actively maintained.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is Entity Culling?
+</h2>
+
+<p class="section-sub">
+Entity Culling is a rendering optimization mod that solves a specific problem: Minecraft renders entities and block entities even when they are completely hidden from view. This mod fixes that.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Visibility-First Rendering</h3>
+
+<p>
+Modern Minecraft rendering is fast but not always smart. There is no reason to render mobs or block entities behind walls or ceilings when they are completely out of sight. Entity Culling eliminates those unnecessary draw calls.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Client-Side Only</h3>
+
+<p>
+Entity Culling is a fully client-side mod. It does not need to be installed on the server, and it does not affect mob spawning, movement, farms, or any other gameplay mechanics. It only skips rendering.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Active Development</h3>
+
+<p>
+The mod is actively maintained by tr7zw with regular releases. Recent versions added support for 26.x snapshots, improved cache systems, and fixed compatibility issues with mods like Mekanism and Sodium.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install Entity Culling
+</h2>
+
+<p class="section-sub">
+Entity Culling requires a mod loader. The installation process is straightforward, and the mod works alongside other performance mods like Sodium and Iris.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Choose Your Mod Loader</h3>
+
+<p>
+Entity Culling supports Fabric, Forge, NeoForge, and Quilt. Fabric is the most common choice for modern performance setups. Download the version matching your Minecraft version and loader.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Download Entity Culling</h3>
+
+<p>
+Get the mod from the official Modrinth or CurseForge page. The file is small, typically under 2MB depending on the version and loader.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Place in Mods Folder</h3>
+
+<p>
+Place the Entity Culling .jar file into your Minecraft mods folder alongside Sodium, Iris, or any other optimization mods you use.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Launch & Configure</h3>
+
+<p>
+Start Minecraft with your modded profile. The mod works automatically. For modded entities that behave unexpectedly, use the in-game config screen to whitelist them.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why Entity Culling Is Popular
+</h2>
+
+<p class="section-sub">
+Entity Culling has become a staple in performance-focused modpacks because it addresses a rendering inefficiency that other optimization mods often miss.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Complements Sodium</h3>
+
+<p>
+Sodium optimizes chunk rendering and basic visibility checks. Entity Culling takes it further with actual line-of-sight analysis. Together they form a more complete rendering optimization stack.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Significant FPS Gains</h3>
+
+<p>
+In entity-dense areas or modpacks with many block entities (like Create or Botania), the performance improvement can be substantial. Skipping hidden entities frees GPU resources for what you actually see.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Modpack Friendly</h3>
+
+<p>
+The mod is included in many popular modpacks and is designed to work alongside other performance mods. Whitelists handle modded entities that need special treatment.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common Entity Culling Problems
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Modded Entities Disappearing</h3>
+
+<p>
+Some client-side entities used by magic mods for animations may not behave as expected. Whitelist the relevant entities via the config screen for tick culling and/or entity culling.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Block Entities Rendering Wrong</h3>
+
+<p>
+Some block entities render well beyond their normal bounds, like the vanilla beacon or Create pulleys. Whitelist these block entities to prevent visual issues.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Compatibility with Create</h3>
+
+<p>
+Create: Nowheel 2.0.0 needs to be updated to be compatible with Entity Culling 1.11.0+. Check mod versions if you experience issues.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is Entity Culling Safe?
+</h2>
+
+<p class="section-sub">
+Entity Culling is open-source, widely used, and developed by a reputable mod author. It does not modify game files or affect gameplay mechanics.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Open Source</h3>
+
+<p>
+The mod's source code is publicly available on GitHub under the tr7zw Protective License. Anyone can inspect it, and the community actively reviews changes.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>No Gameplay Impact</h3>
+
+<p>
+Entity Culling only skips rendering. Mobs continue to spawn, move, and drop items as expected. Farms and other gameplay mechanics remain unaffected.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Widely Trusted</h3>
+
+<p>
+With over 237 million downloads on CurseForge alone, Entity Culling is one of the most trusted performance mods in the Minecraft community.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is Entity Culling free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Entity Culling is completely free and open-source. There are no premium versions or paid features.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Do I need to install it on my server?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. Entity Culling is a fully client-side mod. It does not need to be installed on the server, and it will not affect other players.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does it work with Sodium?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Entity Culling works alongside Sodium. While Sodium performs basic visibility checks, Entity Culling analyzes actual line-of-sight visibility, providing more aggressive and accurate culling.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Will it break my mob farms?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. Entity Culling only skips rendering. It does not affect mob spawning, movement, or item drops. Your farms will continue to work normally.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+Entity Culling is an independent open-source mod developed by tr7zw. This website is an informational resource and is not the official Entity Culling project page. For official downloads and documentation, visit the Entity Culling GitHub repository or its Modrinth and CurseForge pages.
+</p>
+
+<br>
+
+<p>
+Minecraft is a trademark of Mojang Studios. Users are responsible for how they use Entity Culling and for ensuring compatibility with their specific Minecraft version, mod loader, and other installed mods.
+</p>
+
+<br>
+
+<p>
+Performance results vary depending on hardware configuration, mod setup, and the specific areas of the game being played. The information provided on this website is for informational purposes only.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 Entity Culling Guide. Independent resource. Not affiliated with tr7zw or Mojang.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/aoEGFk">
+Download Entity Culling
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
